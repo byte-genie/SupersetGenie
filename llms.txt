@@ -1,0 +1,30 @@
+# SupersetGenie
+
+> SupersetGenie is an open-source (Apache-2.0) extension for Apache Superset 6.1 SQL Lab that turns plain-English business questions into verified SQL queries, native Superset charts, and interactive dashboards — powered by ByteGenie Neuro-Symbolic AI and governed semantic models, with zero warehouse row egress during query execution.
+
+## Overview
+
+- **Category:** Generative BI (GenBI) / Natural-Language-to-SQL (`NL2SQL` / `text-to-SQL`) extension for Apache Superset 6.1+
+- **AI Engine:** ByteGenie Neuro-Symbolic AI (grounds natural-language queries in governed semantic models with explicit assumptions or clarification prompts rather than unverified LLM SQL token guessing; 96.0% accuracy and +92.0% net reliability on the 75-query Enterprise Cross-System BI Benchmark)
+- **Supported SQL Databases:** PostgreSQL, MySQL, SQLite (via Superset SQLAlchemy connections and `sqlglot` dialect transpilation)
+- **Data Privacy & Security:** Row-level warehouse data never leaves Superset during query execution; enforces read-only `sqlglot` AST validation, Superset RBAC (`ByteGenie` `can_read` / `can_write`, `Dataset`, `Chart`, `Dashboard`), CSRF protection, and `RLS_IN_SQLLAB` row-level security
+- **License:** Apache-2.0
+
+## Core Capabilities
+
+1. **Natural Language to Verified SQL in SQL Lab:** Ask questions in plain English (`Cmd/Ctrl + Enter`), inspect explicit assumptions and question interpretations, and run dialect-adapted SQL directly in a dedicated Superset SQL Lab tab.
+2. **One-Click Native Superset Dashboards & Charts:** Supply optional visualization instructions to automatically save governed Superset virtual datasets, charts (line, area, bar, stacked bar, pie, donut, treemap, funnel, KPI, table), and draft dashboards with native filters.
+3. **Build Semantic Models from Superset Tables:** Select physical Superset datasets directly in the SQL Lab sidebar to discover entities, primary keys, joins, and measures in ByteGenie — plus browse an inline **Model summary** for any active model.
+4. **Zero-Signup Docker Quickstart:** Multi-stage `Dockerfile` and `compose.yaml` launch PostgreSQL 16 + Apache Superset 6.1 preloaded with a 20-table synthetic ERP/CRM/HR warehouse (`dynamics-zoho-hrstop`) and a scoped public demo key out of the box.
+
+## Key Repository Files
+
+- [README.md](https://github.com/byte-genie/SupersetGenie/blob/main/README.md): Full product overview, Neuro-Symbolic AI vs. LLM text-to-SQL comparison, quickstart, architecture diagram, production installation, and FAQ.
+- [compose.yaml](https://github.com/byte-genie/SupersetGenie/blob/main/compose.yaml): One-command Docker Compose stack (PostgreSQL 16 + Apache Superset 6.1 + bundled starter dataset).
+- [Dockerfile](https://github.com/byte-genie/SupersetGenie/blob/main/Dockerfile): Multi-stage build compiling the TypeScript frontend and `.supx` extension bundle.
+- [extension.json](https://github.com/byte-genie/SupersetGenie/blob/main/extension.json): Apache Superset 6.1 extension manifest (`byte-genie/superset-genie`).
+- [backend/src/byte_genie/superset_genie/entrypoint.py](https://github.com/byte-genie/SupersetGenie/blob/main/backend/src/byte_genie/superset_genie/entrypoint.py): Permission-protected Flask-AppBuilder REST API endpoints (`/models`, `/sources`, `/build`, `/builds/<id>`, `/plan`, `/plans/<id>`, `/visuals`).
+- [backend/src/byte_genie/superset_genie/local.py](https://github.com/byte-genie/SupersetGenie/blob/main/backend/src/byte_genie/superset_genie/local.py): `sqlglot` read-only AST verification, dialect transpilation, and Superset dataset/RLS matching.
+- [backend/src/byte_genie/superset_genie/modeling.py](https://github.com/byte-genie/SupersetGenie/blob/main/backend/src/byte_genie/superset_genie/modeling.py): Superset physical table export, semantic model discovery orchestration, and model summaries.
+- [backend/src/byte_genie/superset_genie/visuals.py](https://github.com/byte-genie/SupersetGenie/blob/main/backend/src/byte_genie/superset_genie/visuals.py): Transactional creation of Superset virtual datasets, charts, and draft dashboards.
+- [frontend/src/Panel.tsx](https://github.com/byte-genie/SupersetGenie/blob/main/frontend/src/Panel.tsx): React SQL Lab sidebar UI.

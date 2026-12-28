@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-superset}"
+      POSTGRES_DB: superset
+    volumes:
+      - superset-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U superset -d superset"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  superset:
+    build: .
+    user: superset
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SUPERSET_PORT:-8088}:8088"
+    environment:
+      SUPERSET_CONFIG_PATH: /app/dev/superset_config.py
+      PYTHONPATH: /app/pythonpath
+      DATABASE_URL: "postgresql+psycopg2://superset:${POSTGRES_PASSWORD:-superset}@db:5432/superset"
+      DEMO_ADMIN_DSN: "postgresql://superset:${POSTGRES_PASSWORD:-superset}@db:5432/postgres"
+      BYTEGENIE_API_URL: "${BYTEGENIE_API_URL:-https://api.byte-genie.com}"
+      BYTEGENIE_APP_URL: "${BYTEGENIE_APP_URL:-https://app.byte-genie.com}"
+      BYTEGENIE_API_KEY: "${BYTEGENIE_API_KEY:-bg_demo_dynamics_zoho_hrstop_v1}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - superset-home:/app/superset_home
+    command: ["/bin/sh", "/app/dev/start.sh"]
+volumes:
+  superset-db:
+  superset-home:

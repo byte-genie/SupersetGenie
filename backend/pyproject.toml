@@ -1,0 +1,38 @@
+[project]
+name = "byte-genie-superset-genie"
+version = "0.1.0"
+description = "Apache Superset 6.1 extension for natural-language text-to-SQL and native dashboard generation powered by ByteGenie Neuro-Symbolic AI."
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+keywords = [
+  "apache-superset",
+  "superset",
+  "superset-extension",
+  "text-to-sql",
+  "nl2sql",
+  "symbolic-ai",
+  "neuro-symbolic-ai",
+  "semantic-layer",
+  "business-intelligence",
+  "genbi",
+  "sql-lab",
+]
+classifiers = [
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Database :: Front-Ends",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = ["sqlglot>=28,<29"]
+
+[project.urls]
+Homepage = "https://www.byte-genie.com"
+Repository = "https://github.com/byte-genie/SupersetGenie"
+Issues = "https://github.com/byte-genie/SupersetGenie/issues"
+
+[tool.apache_superset_extensions.build]
+include = ["src/byte_genie/superset_genie/**/*.py"]
+exclude = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
