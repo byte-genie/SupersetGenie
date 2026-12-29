@@ -81,7 +81,9 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
 | **ByteGenie (Nano)** | 61.3% (46/75) | 32.0% | +29.3% | \$8.27 | +2.66 | **0** |
 | **Auto-Ontology + Rules** *(Gemini 4 Neon)* | 36.0% (27/75) | 13.3% | +22.7% | \$31.34 | +0.54 | 10.4 |
 | **Codex Agentic** *(GPT-6.3 Astra + Model + SQL)* | 33.3% (25/75) | 66.7% | −33.3% | \$7.44 | −3.36 | 1.7 |
-| **Auto-Ontology Native** *(Gemini 4 Neon)* | 1.3% (1/75) | 36.0% | −34.7% | \$23.49 | −1.11 | 8.2 |
+| **Auto-Ontology Native** *(Gemini 4 Neon)* | 1.3% (1/75) | 36.0% | −34.7% | \$23.49 | −1.11 | 9.7 |
+
+> Explore the interactive benchmark breakdown and Net Reliability methodology at **[byte-genie.com/benchmarks](https://www.byte-genie.com/benchmarks/)**.
 
 ---
 
@@ -330,6 +332,16 @@ SupersetGenie targets <strong>Apache Superset 6.1+</strong> (with <code>ENABLE_E
 <br/>
 <strong>Yes.</strong> Endpoints require Superset <code>ByteGenie</code> permissions (<code>can_read</code> for querying, <code>can_write</code> for building models and saving visuals), verify per-user access on every referenced physical Superset <code>Dataset</code>, and enforce <code>RLS_IN_SQLLAB</code> row-level security policies.
 </details>
+
+---
+
+## Learn More
+
+- **Product overview:** [Apache Superset Semantic Layer & Neuro-Symbolic Text-to-SQL](https://www.byte-genie.com/superset-semantic-layer/)
+- **Interactive benchmarks:** [Enterprise BI, RuleArena & Causal Modelling Benchmarks](https://www.byte-genie.com/benchmarks/)
+- **Architecture comparison:** [Apache Superset Semantic Layer Compared: Native vs. Cube/dbt vs. SupersetGenie](https://www.byte-genie.com/blog/superset-semantic-layer-comparison/)
+- **Deep dive:** [Neuro-Symbolic AI vs. LLM Text-to-SQL: Why Enterprise BI Needs Net Reliability](https://www.byte-genie.com/blog/neuro-symbolic-ai-vs-llm-text-to-sql/)
+- **Open source:** [ByteGenie Open Source Hub](https://www.byte-genie.com/open-source/)
 
 ---
 

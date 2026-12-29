@@ -28,3 +28,11 @@
 - [backend/src/byte_genie/superset_genie/modeling.py](https://github.com/byte-genie/SupersetGenie/blob/main/backend/src/byte_genie/superset_genie/modeling.py): Superset physical table export, semantic model discovery orchestration, and model summaries.
 - [backend/src/byte_genie/superset_genie/visuals.py](https://github.com/byte-genie/SupersetGenie/blob/main/backend/src/byte_genie/superset_genie/visuals.py): Transactional creation of Superset virtual datasets, charts, and draft dashboards.
 - [frontend/src/Panel.tsx](https://github.com/byte-genie/SupersetGenie/blob/main/frontend/src/Panel.tsx): React SQL Lab sidebar UI.
+
+## Product Pages, Benchmarks & Guides
+
+- [SupersetGenie Product Overview](https://www.byte-genie.com/superset-semantic-layer/): Architecture, comparison vs. Native Superset and Cube/dbt MetricFlow, screenshots, and FAQ.
+- [Interactive Benchmarks & Methodology](https://www.byte-genie.com/benchmarks/): Full 75-query `dynamics-zoho-hrstop` cross-system BI scorecard, RuleArena, and Net Reliability methodology.
+- [Apache Superset Semantic Layer Compared](https://www.byte-genie.com/blog/superset-semantic-layer-comparison/): Native Superset Virtual Datasets vs. Cube/dbt MetricFlow vs. SupersetGenie.
+- [Neuro-Symbolic AI vs. LLM Text-to-SQL](https://www.byte-genie.com/blog/neuro-symbolic-ai-vs-llm-text-to-sql/): Why silent wrong answers break enterprise BI and how Neuro-Symbolic AI fixes them.
+- [ByteGenie Open Source Hub](https://www.byte-genie.com/open-source/): Overview of ByteGenie's Apache-2.0 repositories.
