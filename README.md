@@ -33,7 +33,12 @@
     <img src="https://img.shields.io/badge/Engine-ByteGenie_Neuro--Symbolic_AI-0a7ea4" alt="ByteGenie Neuro-Symbolic AI" />
     <img src="https://img.shields.io/badge/SQL-PostgreSQL_%7C_MySQL_%7C_SQLite-336791" alt="PostgreSQL | MySQL | SQLite" />
     <a href="#benchmarks"><img src="https://img.shields.io/badge/Enterprise_BI_Benchmark-96%25_Accuracy-00875a" alt="Enterprise BI Benchmark: 96% Accuracy" /></a>
-    <a href="https://codespaces.new/byte-genie/SupersetGenie?quickstart=1"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" /></a>
+  </p>
+
+  <p>
+    <a href="https://codespaces.new/byte-genie/SupersetGenie?quickstart=1"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" height="32" /></a>
+    <br/>
+    <sub>Try SupersetGenie live in your browser (zero local Docker install, zero signup)</sub>
   </p>
 
   <img src="./docs/assets/sla-dashboard.png" width="100%" alt="Native Apache Superset dashboard with stacked bar chart, donut chart, conditional-formatted table, and filters generated from a natural-language prompt in SupersetGenie" />
