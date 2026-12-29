@@ -1,0 +1,43 @@
+databases:
+  - name: supersetgenie-meta
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+  - name: supersetgenie-demo
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+
+services:
+  - type: web
+    name: supersetgenie
+    runtime: image
+    image:
+      url: ghcr.io/byte-genie/superset-genie:latest
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8088"
+      - key: SUPERSET_CONFIG_PATH
+        value: /app/dev/superset_config.py
+      - key: PYTHONPATH
+        value: /app/pythonpath
+      - key: SUPERSET_PROXY_HTTPS
+        value: "true"
+      - key: SUPERSET_SECRET_KEY
+        generateValue: true
+      - key: SUPERSET_ADMIN_PASSWORD
+        sync: false
+      - key: BYTEGENIE_API_URL
+        value: https://api.byte-genie.com
+      - key: BYTEGENIE_APP_URL
+        value: https://app.byte-genie.com
+      - key: BYTEGENIE_API_KEY
+        value: bg_demo_dynamics_zoho_hrstop_v1
+      - key: DATABASE_URL
+        fromDatabase:
+          name: supersetgenie-meta
+          property: connectionString
+      - key: DEMO_DATABASE_URL
+        fromDatabase:
+          name: supersetgenie-demo
+          property: connectionString

@@ -36,9 +36,11 @@
   </p>
 
   <p>
+    <a href="https://render.com/deploy?repo=https://github.com/byte-genie/SupersetGenie"><img src="https://render.com/images/deploy-to-render-button.svg" alt="Deploy to Render" height="32" /></a>
+    &nbsp;&nbsp;
     <a href="https://codespaces.new/byte-genie/SupersetGenie?quickstart=1"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" height="32" /></a>
     <br/>
-    <sub>Try SupersetGenie live in your browser (zero local Docker install, zero signup)</sub>
+    <sub>Deploy in 1 click on Render (no GitHub account required) or launch in GitHub Codespaces — zero local Docker install, zero signup</sub>
   </p>
 
   <img src="./docs/assets/sla-dashboard.png" width="100%" alt="Native Apache Superset dashboard with stacked bar chart, donut chart, conditional-formatted table, and filters generated from a natural-language prompt in SupersetGenie" />
@@ -95,13 +97,19 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
 
 ## Quickstart
 
-### Option A — 1-click in your browser (GitHub Codespaces, zero local Docker)
+### Option A — 1-click cloud deploy on Render (no GitHub account or local Docker required)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/byte-genie/SupersetGenie)
+
+Uses [render.yaml](render.yaml) to provision Apache Superset 6.1 (`ghcr.io/byte-genie/superset-genie:latest`) + two managed PostgreSQL 16 databases (Superset metadata + the 20-table `dynamics-zoho-hrstop` starter warehouse) at your own HTTPS URL. Render prompts you to choose your `SUPERSET_ADMIN_PASSWORD` during setup; sign in as `admin`, open **SQL → SQL Lab**, and open the **ByteGenie** sidebar.
+
+### Option B — 1-click in GitHub Codespaces (browser IDE, zero local Docker)
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/byte-genie/SupersetGenie?quickstart=1)
 
 Starts PostgreSQL 16 + Apache Superset 6.1 preloaded with the 20-table `dynamics-zoho-hrstop` starter warehouse and a scoped public demo key — no local install or ByteGenie signup required. Once the container finishes booting, the terminal prints your **URL**, **`admin`** username, and generated **password**, and port `8088` opens automatically.
 
-### Option B — Local Docker Compose
+### Option C — Local Docker Compose
 
 Only **Docker Compose** is required to try the starter warehouse locally — [compose.yaml](compose.yaml) includes a zero-signup, rate-limited demo key scoped to the bundled 20-table synthetic ERP/CRM/HR warehouse (`dynamics-zoho-hrstop`). The multi-stage [Dockerfile](Dockerfile) compiles the TypeScript frontend, bundles the `.supx` extension, and starts **PostgreSQL 16 + Apache Superset 6.1** automatically.
 

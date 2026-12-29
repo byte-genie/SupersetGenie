@@ -118,8 +118,15 @@ def _ensure_role_and_databases(admin_dsn: str, db_names: list[str], reader_pw: s
         conn.close()
 
 
-def _seed_single_postgres_db(admin_dsn: str, demo_dir: Path, db_name: str, manifest: dict, reader_pw: str) -> str:
-    demo_dsn = _replace_db_in_dsn(admin_dsn, db_name)
+def _normalize_sqla_uri(dsn: str) -> str:
+    if dsn.startswith("postgres://"):
+        return "postgresql+psycopg2://" + dsn[len("postgres://"):]
+    if dsn.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + dsn[len("postgresql://"):]
+    return dsn
+
+
+def _seed_tables_into_dsn(demo_dsn: str, demo_dir: Path, manifest: dict, reader_role: str | None = None, db_name: str | None = None) -> None:
     with psycopg2.connect(demo_dsn) as dconn:
         with dconn.cursor() as cur:
             for tname, spec in sorted(manifest.items()):
@@ -163,15 +170,21 @@ def _seed_single_postgres_db(admin_dsn: str, demo_dir: Path, db_name: str, manif
                     )
                     execute_values(cur, insert_q, tuples, page_size=1000)
 
-            cur.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
-            cur.execute(psql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
-                psql.Identifier(db_name), psql.Identifier(READER_ROLE)
-            ))
-            cur.execute(psql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(psql.Identifier(READER_ROLE)))
-            cur.execute(psql.SQL("GRANT SELECT ON ALL TABLES IN SCHEMA public TO {}").format(
-                psql.Identifier(READER_ROLE)
-            ))
+            if reader_role and db_name:
+                cur.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
+                cur.execute(psql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(
+                    psql.Identifier(db_name), psql.Identifier(reader_role)
+                ))
+                cur.execute(psql.SQL("GRANT USAGE ON SCHEMA public TO {}").format(psql.Identifier(reader_role)))
+                cur.execute(psql.SQL("GRANT SELECT ON ALL TABLES IN SCHEMA public TO {}").format(
+                    psql.Identifier(reader_role)
+                ))
         dconn.commit()
+
+
+def _seed_single_postgres_db(admin_dsn: str, demo_dir: Path, db_name: str, manifest: dict, reader_pw: str) -> str:
+    demo_dsn = _replace_db_in_dsn(admin_dsn, db_name)
+    _seed_tables_into_dsn(demo_dsn, demo_dir, manifest, reader_role=READER_ROLE, db_name=db_name)
 
     parts = urlsplit(admin_dsn)
     host = parts.hostname or "db"
@@ -230,7 +243,8 @@ def register_in_superset(seeded: list[tuple[str, str, list[str]]]) -> None:
 
 def main() -> None:
     admin_dsn = os.environ.get("DEMO_ADMIN_DSN", "").strip()
-    if not admin_dsn:
+    direct_demo_dsn = os.environ.get("DEMO_DATABASE_URL", "").strip()
+    if not admin_dsn and not direct_demo_dsn:
         return
     available = []
     for folder, db_name, display_name in DEMO_DATABASES:
@@ -241,13 +255,17 @@ def main() -> None:
     if not available:
         return
 
-    reader_pw = _reader_password()
-    _ensure_role_and_databases(admin_dsn, [item[1] for item in available], reader_pw)
-
     seeded = []
-    for folder, db_name, display_name, manifest in available:
-        reader_uri = _seed_single_postgres_db(admin_dsn, DEMO_ROOT / folder, db_name, manifest, reader_pw)
-        seeded.append((display_name, reader_uri, list(manifest.keys())))
+    if direct_demo_dsn:
+        for folder, _db_name, display_name, manifest in available:
+            _seed_tables_into_dsn(direct_demo_dsn, DEMO_ROOT / folder, manifest)
+            seeded.append((display_name, _normalize_sqla_uri(direct_demo_dsn), list(manifest.keys())))
+    else:
+        reader_pw = _reader_password()
+        _ensure_role_and_databases(admin_dsn, [item[1] for item in available], reader_pw)
+        for folder, db_name, display_name, manifest in available:
+            reader_uri = _seed_single_postgres_db(admin_dsn, DEMO_ROOT / folder, db_name, manifest, reader_pw)
+            seeded.append((display_name, reader_uri, list(manifest.keys())))
 
     register_in_superset(seeded)
     summary = ", ".join(f"{name} ({len(tables)} tables)" for name, _, tables in seeded)

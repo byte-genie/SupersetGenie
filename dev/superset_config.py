@@ -4,12 +4,21 @@ import secrets
 from pathlib import Path
 
 home = Path("/app/superset_home")
-secret = home / "genie_secret"
-if not secret.exists():
-    secret.write_text(secrets.token_hex(48))
-SECRET_KEY = secret.read_text()
-if os.environ.get("DATABASE_URL"):
-    SQLALCHEMY_DATABASE_URI = os.environ["DATABASE_URL"]
+if os.environ.get("SUPERSET_SECRET_KEY"):
+    SECRET_KEY = os.environ["SUPERSET_SECRET_KEY"]
+else:
+    secret = home / "genie_secret"
+    if not secret.exists():
+        secret.write_text(secrets.token_hex(48))
+    SECRET_KEY = secret.read_text()
+
+raw_db_url = os.environ.get("DATABASE_URL", "").strip()
+if raw_db_url:
+    if raw_db_url.startswith("postgres://"):
+        raw_db_url = "postgresql+psycopg2://" + raw_db_url[len("postgres://"):]
+    elif raw_db_url.startswith("postgresql://"):
+        raw_db_url = "postgresql+psycopg2://" + raw_db_url[len("postgresql://"):]
+    SQLALCHEMY_DATABASE_URI = raw_db_url
 FEATURE_FLAGS = {"ENABLE_EXTENSIONS": True}
 LOCAL_EXTENSIONS = ["/app/extension"]
 ENABLE_PROXY_FIX = True
