@@ -1,0 +1,24 @@
+{
+  "name": "SupersetGenie (Apache Superset 6.1 + ByteGenie)",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "version": "latest",
+      "moby": true
+    }
+  },
+  "hostRequirements": {
+    "cpus": 4,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "forwardPorts": [8088],
+  "portsAttributes": {
+    "8088": {
+      "label": "Apache Superset (SupersetGenie)",
+      "onAutoForward": "openBrowser",
+      "visibility": "private"
+    }
+  },
+  "postAttachCommand": "bash .devcontainer/welcome.sh"
+}

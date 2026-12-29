@@ -12,6 +12,11 @@ if os.environ.get("DATABASE_URL"):
     SQLALCHEMY_DATABASE_URI = os.environ["DATABASE_URL"]
 FEATURE_FLAGS = {"ENABLE_EXTENSIONS": True}
 LOCAL_EXTENSIONS = ["/app/extension"]
+ENABLE_PROXY_FIX = True
+if os.environ.get("SUPERSET_PROXY_HTTPS", "").lower() in {"1", "true", "yes"}:
+    PREFERRED_URL_SCHEME = "https"
+    SESSION_COOKIE_SAMESITE = "Lax"
+    WTF_CSRF_SSL_STRICT = False
 BYTEGENIE_API_URL = os.environ["BYTEGENIE_API_URL"]
 BYTEGENIE_APP_URL = os.environ.get("BYTEGENIE_APP_URL", "https://app.byte-genie.com")
 BYTEGENIE_API_KEYS = {"admin": os.environ.get("BYTEGENIE_API_KEY", "")}

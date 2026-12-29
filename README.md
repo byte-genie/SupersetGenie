@@ -33,6 +33,7 @@
     <img src="https://img.shields.io/badge/Engine-ByteGenie_Neuro--Symbolic_AI-0a7ea4" alt="ByteGenie Neuro-Symbolic AI" />
     <img src="https://img.shields.io/badge/SQL-PostgreSQL_%7C_MySQL_%7C_SQLite-336791" alt="PostgreSQL | MySQL | SQLite" />
     <a href="#benchmarks"><img src="https://img.shields.io/badge/Enterprise_BI_Benchmark-96%25_Accuracy-00875a" alt="Enterprise BI Benchmark: 96% Accuracy" /></a>
+    <a href="https://codespaces.new/byte-genie/SupersetGenie?quickstart=1"><img src="https://github.com/codespaces/badge.svg" alt="Open in GitHub Codespaces" /></a>
   </p>
 
   <img src="./docs/assets/sla-dashboard.png" width="100%" alt="Native Apache Superset dashboard with stacked bar chart, donut chart, conditional-formatted table, and filters generated from a natural-language prompt in SupersetGenie" />
@@ -89,7 +90,15 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
 
 ## Quickstart
 
-Only **Docker Compose** is required to try the starter warehouse — [compose.yaml](compose.yaml) includes a zero-signup, rate-limited demo key scoped to the bundled 20-table synthetic ERP/CRM/HR warehouse (`dynamics-zoho-hrstop`). The multi-stage [Dockerfile](Dockerfile) compiles the TypeScript frontend, bundles the `.supx` extension, and starts **PostgreSQL 16 + Apache Superset 6.1** automatically.
+### Option A — 1-click in your browser (GitHub Codespaces, zero local Docker)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/byte-genie/SupersetGenie?quickstart=1)
+
+Starts PostgreSQL 16 + Apache Superset 6.1 preloaded with the 20-table `dynamics-zoho-hrstop` starter warehouse and a scoped public demo key — no local install or ByteGenie signup required. Once the container finishes booting, the terminal prints your **URL**, **`admin`** username, and generated **password**, and port `8088` opens automatically.
+
+### Option B — Local Docker Compose
+
+Only **Docker Compose** is required to try the starter warehouse locally — [compose.yaml](compose.yaml) includes a zero-signup, rate-limited demo key scoped to the bundled 20-table synthetic ERP/CRM/HR warehouse (`dynamics-zoho-hrstop`). The multi-stage [Dockerfile](Dockerfile) compiles the TypeScript frontend, bundles the `.supx` extension, and starts **PostgreSQL 16 + Apache Superset 6.1** automatically.
 
 **1. Build and start PostgreSQL + Superset**
 
