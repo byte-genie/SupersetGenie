@@ -278,5 +278,5 @@ def test_build_blocks_demo_key_before_exporting_superset_tables(monkeypatch):
         g.user = SimpleNamespace(username="admin")
         res, status = respond(modeling.build, {"name": "Custom", "dataset_ids": [10]})
         assert status == 403
-        assert "https://byte-genie.com" in res.json["message"]
+        assert "https://www.byte-genie.com/#get-api-key" in res.json["message"]
     export.assert_not_called()

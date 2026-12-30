@@ -100,12 +100,12 @@ def test_demo_key_surfaces_actionable_signup_and_rate_limit_messages():
         res_403, code_403 = respond(forbidden)
         assert code_403 == 403
         assert "dynamics-zoho-hrstop" in res_403.json["message"]
-        assert "https://byte-genie.com" in res_403.json["message"]
+        assert "https://www.byte-genie.com/#get-api-key" in res_403.json["message"]
         assert "upstream detail" not in res_403.json["message"]
 
         res_429, code_429 = respond(throttled)
         assert code_429 == 429
-        assert "https://byte-genie.com" in res_429.json["message"]
+        assert "https://www.byte-genie.com/#get-api-key" in res_429.json["message"]
         assert "upstream detail" not in res_429.json["message"]
 
         res_401, code_401 = respond(unauthorized)

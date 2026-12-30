@@ -129,7 +129,7 @@ Open **http://localhost:8088**, sign in as `admin`, navigate to **SQL → SQL La
 
 **3. *(Optional)* Add your own ByteGenie API key for custom semantic models**
 
-To build semantic models from your own Superset databases, get a free key at [byte-genie.com](https://www.byte-genie.com), set it in `.env`, and recreate the container:
+To build semantic models from your own Superset databases, get a free key at [byte-genie.com](https://www.byte-genie.com/#get-api-key), set it in `.env`, and recreate the container:
 
 ```sh
 cp .env.example .env

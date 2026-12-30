@@ -9,10 +9,10 @@ from .client import ByteGenieClient, ByteGenieError
 DEMO_KEY_PREFIX = "bg_demo_"
 DEMO_SCOPE_MESSAGE = (
     "The bundled demo key only supports the dynamics-zoho-hrstop starter model. "
-    "Get a free API key at https://byte-genie.com to build or query custom semantic models."
+    "Get a free API key at https://www.byte-genie.com/#get-api-key to build or query custom semantic models."
 )
 DEMO_RATE_LIMIT_MESSAGE = (
-    "Public demo rate limit reached. Wait a moment or get a free API key at https://byte-genie.com."
+    "Public demo rate limit reached. Wait a moment or get a free API key at https://www.byte-genie.com/#get-api-key."
 )
 
 
