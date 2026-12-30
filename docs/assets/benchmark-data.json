@@ -224,33 +224,33 @@
       "id": "codex_agentic_astra",
       "family": "llm_agentic",
       "family_label": "Agentic LLM + Semantic Model",
-      "variant": "GPT-6.3 Astra",
-      "display_label": "Codex Agentic (GPT-6.3 Astra)",
-      "short_label": "Codex (Astra)",
+      "variant": "GPT-6.3 Astra, medium reasoning",
+      "display_label": "Codex Agentic (GPT-6.3 Astra, medium reasoning)",
+      "short_label": "Codex (Astra Medium)",
       "is_placeholder": false,
       "evaluated_questions": 75,
       "outcomes": {
-        "correct_count": 25,
-        "correct_pct": 33.33,
-        "silent_wrong_count": 50,
-        "silent_wrong_pct": 66.67,
+        "correct_count": 30,
+        "correct_pct": 40.0,
+        "silent_wrong_count": 45,
+        "silent_wrong_pct": 60.0,
         "abstained_count": 0,
         "abstained_pct": 0.0,
-        "net_reliable_count": -25,
-        "net_reliability_pct": -33.33
+        "net_reliable_count": -15,
+        "net_reliability_pct": -20.0
       },
       "latency_s": {
-        "p50": 34.73,
-        "p95": 147.25
+        "p50": 34.34,
+        "p95": 44.23
       },
-      "sql_probes_per_query": 1.68,
+      "sql_probes_per_query": 1.76,
       "cost": {
-        "build_usd": 1.0263,
-        "mean_query_usd": 0.0991,
-        "total_query_usd": 7.4361,
-        "cost_per_correct_usd": 0.2974,
-        "correct_per_dollar": 3.36,
-        "net_reliable_per_dollar": -3.36
+        "build_usd": 1.4091,
+        "mean_query_usd": 0.1246,
+        "total_query_usd": 9.3434,
+        "cost_per_correct_usd": 0.3114,
+        "correct_per_dollar": 3.21,
+        "net_reliable_per_dollar": -1.61
       },
       "by_tier": {
         "tier_1": {
@@ -263,22 +263,22 @@
           "net_reliability_pct": -4.0
         },
         "tier_2": {
-          "correct_count": 8,
-          "silent_wrong_count": 17,
+          "correct_count": 11,
+          "silent_wrong_count": 14,
           "abstained_count": 0,
-          "net_reliable_count": -9,
+          "net_reliable_count": -3,
           "questions": 25,
-          "accuracy_pct": 32.0,
-          "net_reliability_pct": -36.0
+          "accuracy_pct": 44.0,
+          "net_reliability_pct": -12.0
         },
         "tier_3": {
-          "correct_count": 5,
-          "silent_wrong_count": 20,
+          "correct_count": 7,
+          "silent_wrong_count": 18,
           "abstained_count": 0,
-          "net_reliable_count": -15,
+          "net_reliable_count": -11,
           "questions": 25,
-          "accuracy_pct": 20.0,
-          "net_reliability_pct": -60.0
+          "accuracy_pct": 28.0,
+          "net_reliability_pct": -44.0
         }
       }
     },

@@ -88,7 +88,7 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
 | **ByteGenie (Small)** | **93.3%** (70/75) | 6.7% | **+86.7%** | **\$6.53** | **+9.95** | **0** |
 | **ByteGenie (Nano)** | 61.3% (46/75) | 32.0% | +29.3% | \$8.27 | +2.66 | **0** |
 | **Auto-Ontology + Rules** *(Gemini 4 Neon)* | 36.0% (27/75) | 13.3% | +22.7% | \$31.34 | +0.54 | 10.4 |
-| **Codex Agentic** *(GPT-6.3 Astra + Model + SQL)* | 33.3% (25/75) | 66.7% | −33.3% | \$7.44 | −3.36 | 1.7 |
+| **Codex Agentic** *(GPT-6.3 Astra (medium reasoning) + Model + SQL)* | 40.0% (30/75) | 60.0% | −20.0% | \$9.34 | −1.61 | 1.8 |
 | **Auto-Ontology Native** *(Gemini 4 Neon)* | 1.3% (1/75) | 36.0% | −34.7% | \$23.49 | −1.11 | 9.7 |
 
 > Explore the interactive benchmark breakdown and Net Reliability methodology at **[byte-genie.com/benchmarks](https://www.byte-genie.com/benchmarks/)**.
