@@ -84,9 +84,9 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
 
 | System / Arm | Accuracy (100 Qs) | Silent Wrong | Net Reliability | 100-Query Cost | Net Reliable / \$1 | Warehouse Row Probes / Query |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ByteGenie (Small)** | **95.0%** (95/100) | **5.0%** | **+90.0%** | **\$10.66** | **+8.44** | **0** |
-| **ByteGenie (Medium)** | **94.0%** (94/100) | 6.0% | **+88.0%** | \$24.44 | +3.60 | **0** |
-| **ByteGenie (Nano)** | 80.0% (80/100) | 20.0% | +60.0% | \$14.54 | +4.13 | **0** |
+| **ByteGenie (Small, v1.0)** | **95.0%** (95/100) | **5.0%** | **+90.0%** | **\$10.66** | **+8.44** | **0** |
+| **ByteGenie (Medium, v1.0)** | **94.0%** (94/100) | 6.0% | **+88.0%** | \$24.44 | +3.60 | **0** |
+| **ByteGenie (Nano, v1.0)** | 80.0% (80/100) | 20.0% | +60.0% | \$14.54 | +4.13 | **0** |
 | **Auto-Ontology + Rules** *(Gemini 4 Neon)* | 30.0% (30/100) | 11.0% | +19.0% | \$43.99 | +0.43 | 10.4 |
 | **Auto-Ontology Native** *(Gemini 4 Neon)* | 2.0% (2/100) | 28.0% | −26.0% | \$33.33 | −0.78 | 9.7 |
 | **Codex Agentic** *(GPT-6.3 Astra (medium reasoning) + Model + SQL)* | 36.0% (36/100) | 64.0% | −28.0% | \$13.59 | −2.06 | 1.8 |
