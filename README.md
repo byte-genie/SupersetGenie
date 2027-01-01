@@ -32,7 +32,7 @@
     <img src="https://img.shields.io/badge/Apache_Superset-6.1-006b83" alt="Apache Superset 6.1" />
     <img src="https://img.shields.io/badge/Engine-ByteGenie_Neuro--Symbolic_AI-0a7ea4" alt="ByteGenie Neuro-Symbolic AI" />
     <img src="https://img.shields.io/badge/SQL-PostgreSQL_%7C_MySQL_%7C_SQLite-336791" alt="PostgreSQL | MySQL | SQLite" />
-    <a href="#benchmarks"><img src="https://img.shields.io/badge/Enterprise_BI_Benchmark-96%25_Accuracy-00875a" alt="Enterprise BI Benchmark: 96% Accuracy" /></a>
+    <a href="#benchmarks"><img src="https://img.shields.io/badge/Enterprise_BI_Benchmark-95%25_Accuracy-00875a" alt="Enterprise BI Benchmark: 95% Accuracy" /></a>
   </p>
 
   <p>
@@ -73,7 +73,7 @@ Reliable analytics requires more than plausible-looking SQL — a revenue or SLA
 
 ## Benchmarks
 
-Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hrstop`)**](https://github.com/byte-genie/semantic-modelling-benchmarks) — **75 multi-table analytical queries** spanning **3 SaaS schemas** (Microsoft Dynamics 365, Zoho CRM/Desk, and HRStop; **19 tables**, **37 governed KPI & financial rules**), including `1:N` fan-out chasm traps and 5–7 measure cross-system reconciliations. **Net Reliability** scores `+1` for each numerically exact answer, `0` for safe abstention/clarification, and `−1` for silent wrong answers (hallucinated SQL returning incorrect numbers):
+Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hrstop`)**](https://github.com/byte-genie/semantic-modelling-benchmarks) — **100 multi-table analytical queries** spanning **3 SaaS schemas** (Microsoft Dynamics 365, Zoho CRM/Desk, and HRStop; **19 tables**, **37 governed KPI & financial rules**), including `1:N` fan-out chasm traps and multi-measure cross-system reconciliations. **Net Reliability** scores `+1` for each numerically correct answer, `0` for safe abstention/clarification, and `−1` for silent wrong answers (hallucinated SQL returning incorrect numbers):
 
 <div align="center">
   <picture>
@@ -82,14 +82,14 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
   </picture>
 </div>
 
-| System / Arm | Accuracy (75 Qs) | Silent Wrong | Net Reliability | 75-Query Cost | Net Reliable / \$1 | Warehouse Row Probes / Query |
+| System / Arm | Accuracy (100 Qs) | Silent Wrong | Net Reliability | 100-Query Cost | Net Reliable / \$1 | Warehouse Row Probes / Query |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **ByteGenie (Medium)** | **96.0%** (72/75) | **4.0%** | **+92.0%** | \$16.30 | **+4.23** | **0** |
-| **ByteGenie (Small)** | **93.3%** (70/75) | 6.7% | **+86.7%** | **\$6.53** | **+9.95** | **0** |
-| **ByteGenie (Nano)** | 61.3% (46/75) | 32.0% | +29.3% | \$8.27 | +2.66 | **0** |
-| **Auto-Ontology + Rules** *(Gemini 4 Neon)* | 36.0% (27/75) | 13.3% | +22.7% | \$31.34 | +0.54 | 10.4 |
-| **Codex Agentic** *(GPT-6.3 Astra (medium reasoning) + Model + SQL)* | 40.0% (30/75) | 60.0% | −20.0% | \$9.34 | −1.61 | 1.8 |
-| **Auto-Ontology Native** *(Gemini 4 Neon)* | 1.3% (1/75) | 36.0% | −34.7% | \$23.49 | −1.11 | 9.7 |
+| **ByteGenie (Small)** | **95.0%** (95/100) | **5.0%** | **+90.0%** | **\$10.66** | **+8.44** | **0** |
+| **ByteGenie (Medium)** | **94.0%** (94/100) | 6.0% | **+88.0%** | \$24.44 | +3.60 | **0** |
+| **ByteGenie (Nano)** | 80.0% (80/100) | 20.0% | +60.0% | \$14.54 | +4.13 | **0** |
+| **Auto-Ontology + Rules** *(Gemini 4 Neon)* | 30.0% (30/100) | 11.0% | +19.0% | \$43.99 | +0.43 | 10.4 |
+| **Auto-Ontology Native** *(Gemini 4 Neon)* | 2.0% (2/100) | 28.0% | −26.0% | \$33.33 | −0.78 | 9.7 |
+| **Codex Agentic** *(GPT-6.3 Astra (medium reasoning) + Model + SQL)* | 36.0% (36/100) | 64.0% | −28.0% | \$13.59 | −2.06 | 1.8 |
 
 > Explore the interactive benchmark breakdown and Net Reliability methodology at **[byte-genie.com/benchmarks](https://www.byte-genie.com/benchmarks/)**.
 
