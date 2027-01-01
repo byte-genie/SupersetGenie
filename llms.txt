@@ -5,7 +5,7 @@
 ## Overview
 
 - **Category:** Generative BI (GenBI) / Natural-Language-to-SQL (`NL2SQL` / `text-to-SQL`) extension for Apache Superset 6.1+
-- **AI Engine:** ByteGenie Neuro-Symbolic AI (grounds natural-language queries in governed semantic models with explicit assumptions or clarification prompts rather than unverified LLM SQL token guessing; 96.0% accuracy and +92.0% net reliability on the 75-query Enterprise Cross-System BI Benchmark)
+- **AI Engine:** ByteGenie Neuro-Symbolic AI (grounds natural-language queries in governed semantic models with explicit assumptions or clarification prompts rather than unverified LLM SQL token guessing; 95.0% accuracy and +90.0% net reliability on the 100-query Enterprise Cross-System BI Benchmark)
 - **Supported SQL Databases:** PostgreSQL, MySQL, SQLite (via Superset SQLAlchemy connections and `sqlglot` dialect transpilation)
 - **Data Privacy & Security:** Row-level warehouse data never leaves Superset during query execution; enforces read-only `sqlglot` AST validation, Superset RBAC (`ByteGenie` `can_read` / `can_write`, `Dataset`, `Chart`, `Dashboard`), CSRF protection, and `RLS_IN_SQLLAB` row-level security
 - **License:** Apache-2.0
@@ -32,7 +32,7 @@
 ## Product Pages, Benchmarks & Guides
 
 - [SupersetGenie Product Overview](https://www.byte-genie.com/superset-semantic-layer/): Architecture, comparison vs. Native Superset and Cube/dbt MetricFlow, screenshots, and FAQ.
-- [Interactive Benchmarks & Methodology](https://www.byte-genie.com/benchmarks/): Full 75-query `dynamics-zoho-hrstop` cross-system BI scorecard, RuleArena, and Net Reliability methodology.
+- [Interactive Benchmarks & Methodology](https://www.byte-genie.com/benchmarks/): Full 100-query `dynamics-zoho-hrstop` cross-system BI scorecard, RuleArena, and Net Reliability methodology.
 - [Apache Superset Semantic Layer Compared](https://www.byte-genie.com/blog/superset-semantic-layer-comparison/): Native Superset Virtual Datasets vs. Cube/dbt MetricFlow vs. SupersetGenie.
 - [Neuro-Symbolic AI vs. LLM Text-to-SQL](https://www.byte-genie.com/blog/neuro-symbolic-ai-vs-llm-text-to-sql/): Why silent wrong answers break enterprise BI and how Neuro-Symbolic AI fixes them.
 - [ByteGenie Open Source Hub](https://www.byte-genie.com/open-source/): Overview of ByteGenie's Apache-2.0 repositories.
