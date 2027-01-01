@@ -73,7 +73,7 @@ Reliable analytics requires more than plausible-looking SQL — a revenue or SLA
 
 ## Benchmarks
 
-Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hrstop`)**](https://github.com/byte-genie/semantic-modelling-benchmarks) — **100 multi-table analytical queries** spanning **3 SaaS schemas** (Microsoft Dynamics 365, Zoho CRM/Desk, and HRStop; **19 tables**, **37 governed KPI & financial rules**), including `1:N` fan-out chasm traps and multi-measure cross-system reconciliations. **Net Reliability** scores `+1` for each numerically correct answer, `0` for safe abstention/clarification, and `−1` for silent wrong answers (hallucinated SQL returning incorrect numbers):
+Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hrstop`)**](https://github.com/byte-genie/semantic-modelling-benchmarks) — **100 multi-table analytical queries** spanning **3 SaaS schemas** (Microsoft Dynamics 365, Zoho CRM/Desk, and HRStop; **19 tables**, **37 governed KPI & financial rules**), including `1:N` fan-out chasm traps and multi-measure cross-system reconciliations. **Net Reliability** scores `+1` for each numerically correct answer, `0` for safe abstention/clarification, and `−1` for wrong answers (hallucinated SQL returning incorrect numbers):
 
 <div align="center">
   <picture>
@@ -82,7 +82,7 @@ Evaluated on the open [**Enterprise Cross-System BI Benchmark (`dynamics-zoho-hr
   </picture>
 </div>
 
-| System / Arm | Accuracy (100 Qs) | Silent Wrong | Net Reliability | 100-Query Cost | Net Reliable / \$1 | Warehouse Row Probes / Query |
+| System / Arm | Accuracy (100 Qs) | Wrong | Net Reliability | 100-Query Cost | Net Reliable / \$1 | Warehouse Row Probes / Query |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **ByteGenie (Small, v1.0)** | **95.0%** (95/100) | **5.0%** | **+90.0%** | **\$10.66** | **+8.44** | **0** |
 | **ByteGenie (Medium, v1.0)** | **94.0%** (94/100) | 6.0% | **+88.0%** | \$24.44 | +3.60 | **0** |

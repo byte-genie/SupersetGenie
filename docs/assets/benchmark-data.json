@@ -3,7 +3,7 @@
   "status": "final",
   "metric_definitions": {
     "accuracy_pct": "correct_count / evaluated_questions * 100",
-    "net_reliability_pct": "(correct_count - silent_wrong_count) / evaluated_questions * 100 (+1 correct, 0 abstained, -1 silent wrong)",
+    "net_reliability_pct": "(correct_count - silent_wrong_count) / evaluated_questions * 100 (+1 correct, 0 abstained, -1 wrong)",
     "correct_per_dollar": "correct_count / total_query_usd",
     "net_reliable_per_dollar": "(correct_count - silent_wrong_count) / total_query_usd"
   },
